@@ -31,8 +31,8 @@ RUN unzip -q /var/www/html/assets.zip -d /var/www/html \
 COPY --from=unpack /tmp/sge-cat/deploy/supervisord.conf /etc/supervisor/conf.d/sge-cat.conf
 COPY --from=unpack /tmp/sge-cat/deploy/docker-entrypoint.sh /usr/local/bin/sge-cat-entrypoint
 
-# Garante a criação da tabela de estoque antes da tabela de itens do cardápio.
-RUN sed -i "/php banco\\/instalar.php/i\\  php -r \\"require 'config/conexao.php'; require 'banco/tabelas/instituicoes.php'; require 'banco/tabelas/estoque.php';\\"" /usr/local/bin/sge-cat-entrypoint
+# Cria as tabelas-base antes de iniciar a instalação completa.
+RUN sed -i '/php banco\\/instalar.php/i\\  php railway-init.php' /usr/local/bin/sge-cat-entrypoint
 
 RUN chmod +x /usr/local/bin/sge-cat-entrypoint \
     && mkdir -p /var/www/html/uploads /var/www/html/logs \
