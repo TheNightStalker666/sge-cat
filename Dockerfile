@@ -26,7 +26,8 @@ COPY --from=node-deps /build/node_modules /var/www/html/node_modules
 COPY --from=unpack /tmp/sge-cat/ /var/www/html/
 
 RUN unzip -q /var/www/html/assets.zip -d /var/www/html \
-    && rm /var/www/html/assets.zip
+    && rm /var/www/html/assets.zip \
+    && php -r '$p="/var/www/html/banco/instalar.php"; $s=file_get_contents($p); $a="    \'tabelas/cardapios.php\',\n    \'tabelas/cardapio_itens.php\',\n    \'tabelas/estoque.php\',"; $b="    \'tabelas/cardapios.php\',\n    \'tabelas/estoque.php\',\n    \'tabelas/cardapio_itens.php\',"; if (strpos($s,$a)===false) { fwrite(STDERR,"Não foi possível localizar a ordem das tabelas no instalador.\\n"); exit(1); } file_put_contents($p,str_replace($a,$b,$s));'
 
 COPY --from=unpack /tmp/sge-cat/deploy/supervisord.conf /etc/supervisor/conf.d/sge-cat.conf
 COPY --from=unpack /tmp/sge-cat/deploy/docker-entrypoint.sh /usr/local/bin/sge-cat-entrypoint
