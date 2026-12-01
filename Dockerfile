@@ -32,7 +32,7 @@ COPY --from=unpack /tmp/sge-cat/deploy/supervisord.conf /etc/supervisor/conf.d/s
 COPY --from=unpack /tmp/sge-cat/deploy/docker-entrypoint.sh /usr/local/bin/sge-cat-entrypoint
 
 # Cria as tabelas-base antes de iniciar a instalação completa.
-RUN sed -i '/php banco\\/instalar.php/i\\  php railway-init.php' /usr/local/bin/sge-cat-entrypoint
+RUN sed -i '/instalar.php/i\\  php railway-init.php' /usr/local/bin/sge-cat-entrypoint
 
 RUN chmod +x /usr/local/bin/sge-cat-entrypoint \
     && mkdir -p /var/www/html/uploads /var/www/html/logs \
