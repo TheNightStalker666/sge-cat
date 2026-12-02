@@ -24,6 +24,8 @@ RUN apt-get update \
 COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 COPY --from=node-deps /build/node_modules /var/www/html/node_modules
 COPY --from=unpack /tmp/sge-cat/ /var/www/html/
+# Sobrescreve o envio SMTP original pelo envio via API HTTPS do Resend.
+COPY email-resend.php /var/www/html/config/email.php
 COPY railway-init.php /var/www/html/railway-init.php
 
 RUN unzip -q /var/www/html/assets.zip -d /var/www/html \
